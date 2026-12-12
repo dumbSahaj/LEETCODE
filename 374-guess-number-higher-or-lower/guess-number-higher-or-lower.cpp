@@ -10,10 +10,10 @@
 class Solution {
 public:
     int guessNumber(int n) {
-        int low = 1; 
-        int high = n;
+        long long low = 1; 
+        long long high = n;
         while (low<=high){
-            long long mid = low + (high - low) / 2;
+            long long mid = (high + low) / 2;
             int pick = guess(mid);
             if (pick==0) return mid;
             else if (pick==1){
