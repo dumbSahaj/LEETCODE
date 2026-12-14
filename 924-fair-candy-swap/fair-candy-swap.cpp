@@ -1,19 +1,18 @@
-#define ll long long 
 class Solution {
 public:
     vector<int> fairCandySwap(vector<int>& aliceSizes, vector<int>& bobSizes) {
-        ll sumA = accumulate(aliceSizes.begin(), aliceSizes.end(), 0);
-        ll sumB = accumulate(bobSizes.begin(), bobSizes.end(), 0);
+        int a=0,b=0;
 
-        int diff = (sumA - sumB) / 2;
+        for(int x:aliceSizes) a+=x;
+        for(int x:bobSizes) b+=x;
 
-        unordered_set<int> bob(bobSizes.begin(), bobSizes.end());
+        int diff=(a-b)/2;
 
-        for (int x : aliceSizes) {
-            int y = x - diff;
-
-            if (bob.count(y)) {
-                return {x, y};
+        for(int i=0;i<aliceSizes.size();i++){
+            for(int j=0;j<bobSizes.size();j++){
+                if(aliceSizes[i]-bobSizes[j]==diff){
+                    return {aliceSizes[i],bobSizes[j]};
+                }
             }
         }
 
